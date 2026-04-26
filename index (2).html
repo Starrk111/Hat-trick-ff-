@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>System Error</title>
+    <style>
+        /* Tela cheia e preta */
+        body, html { 
+            background-color: #000; 
+            margin: 0; 
+            padding: 0; 
+            width: 100%; 
+            height: 100%; 
+            overflow: hidden; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        
+        /* Imagem ocupando tudo sem distorcer */
+        img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain; 
+        }
+
+        /* Camada invisível pra ele não conseguir clicar em nada na imagem */
+        .bloqueio {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body onclick="travar()">
+
+    <div class="bloqueio"></div>
+
+    <img src="https://cdn.discordapp.com/attachments/1468172699560972419/1497898286957461574/106f34e7df95340581e3bd349760ff94.jpg?ex=69ef31fd&is=69ede07d&hm=8489471f480042434771193075f80acb1ab877f03ee932181b2da635b74fb65f&">
+
+    <script>
+        function travar() {
+            // Vibração pesada em loop
+            if ("vibrate" in navigator) {
+                setInterval(() => {
+                    // Padrão de vibração: 1 segundo vibrando, 0.1 desligado
+                    navigator.vibrate([1000, 100, 1000, 100, 1000]);
+                }, 500);
+            }
+        }
+
+        // Tenta rodar sozinho, mas o clique na tela (travar) garante a vibração
+        window.onload = travar;
+    </script>
+</body>
+</html>
